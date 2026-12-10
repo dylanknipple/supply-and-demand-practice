@@ -3,16 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Market Shock Assessment</title>
+<title>Market Shock Practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday classroom: clear, a little newsy, never noisy
-   IDEA a news wire desk: each question arrives as a breaking clipping the student must "file" by moving the market
-   PICTURE the live supply and demand graph, large and draggable, beside the clipping
-   COLOUR white ground, near-black ink, demand blue, supply red, yellow press tab as the accent
-   TYPE Archivo 800 for headlines + Archivo for text
-   LAYOUT laptop: clipping and answer steps left, graph right; phone: clipping, graph, steps */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#eef0f3);--mut:light-dark(#5b616c,#a3aab5);--line:light-dark(#e3e6eb,#2b2f37);--panel:light-dark(#f4f6f9,#1a1d23);--dem:light-dark(#1d56d6,#79a2ff);--sup:light-dark(#cf3720,#ff7d60);--ok:light-dark(#11804a,#4fd08a);--bad:light-dark(#bf2a2a,#ff7070);--tab:#ffd84a;--tabink:#15171c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +18,7 @@ header{padding-block:24px 14px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
 .sub{margin:6px 0 0;color:var(--mut)}
 .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-#who{font-weight:600}
+.badge{font-weight:600;background:var(--tab);color:var(--tabink);border-radius:4px;padding:2px 10px;font-size:14px}
 .dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:340px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:block}
 .dots i.cur{border-color:var(--ink)}
@@ -58,9 +52,7 @@ button{font:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--tab);outline-offset:2px}
 button:disabled{cursor:default;opacity:.7}
-select,input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;max-width:360px}
-label.chk{display:flex;gap:10px;align-items:center}
-label.chk input{width:20px;height:20px}
+select{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;max-width:360px}
 .go{margin-top:14px;min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
 .go:hover{opacity:.9}
 .msg{color:var(--bad);font-weight:500;margin:10px 0 0;min-height:1.2em}
@@ -100,11 +92,9 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-weight:600;color:var(--mut)}
 td.c{text-align:center;white-space:nowrap}
 .cr{color:var(--mut);font-size:14px;display:block}
-textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,monospace;margin-top:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .ghostbtn{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 footer{padding-block:0 32px;color:var(--mut);font-size:14px}
-footer a{color:var(--dem)}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"clip" "graph" "steps"}.graphbox{position:static}.fig{min-height:320px}}
 @media(max-width:600px){.dets{grid-template-columns:1fr}.ctrls{grid-template-columns:1fr}.meta{align-items:flex-start}.dots{justify-content:flex-start}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}}
 </style>
@@ -112,8 +102,8 @@ footer a{color:var(--dem)}
 <body>
 
 <header class="band"><div class="wrap toprow">
-  <div><h1>Market Shock</h1><p class="sub">Read the headline. Move the right curve. Call the new price and quantity.</p></div>
-  <div class="meta"><div id="who"></div><div id="dots" class="dots" aria-label="Progress"></div></div>
+  <div><h1>Market Shock Practice</h1><p class="sub">Read the headline. Move the right curve. Name the determinant. Call the new price and quantity.</p></div>
+  <div class="meta"><span class="badge">Practice · not graded</span><div id="dots" class="dots" aria-label="Progress"></div></div>
 </div></header>
 
 <main class="band"><div class="wrap grid" id="grid">
@@ -129,182 +119,89 @@ footer a{color:var(--dem)}
   <section id="steps"></section>
 </div></main>
 
-<footer class="band"><div class="wrap">Market Shock · Supply and demand assessment</div></footer>
+<footer class="band"><div class="wrap">Market Shock Practice · Supply and demand</div></footer>
 
 <script>
-{
 const DEM=['Tastes & preferences','Income','Market size (number of buyers)','Consumer expectations','Price of related goods: substitutes','Price of related goods: complements'];
 const SUP=['Number of companies','Resource costs','Technology','Taxes or subsidies'];
+/* Practice bank: every product and event here is different from the graded assessment. */
 const EV={
 'Tastes & preferences':[
-[1,'Viral video trend makes insulated water bottles the must-have school accessory','Insulated water bottles','Buyers suddenly like the product more'],
-[1,'Pickleball named fastest-growing sport in Minnesota for third straight year','Pickleball paddles','The sport is more popular, so more people want paddles'],
-[1,'Medical study links daily oatmeal to a healthier heart; story goes viral','Oatmeal','Consumers now prefer oatmeal more'],
-[1,'Pop star wears retro high-top sneakers on tour and fans copy the look','Retro high-top sneakers','The style is suddenly in fashion'],
-[-1,'Health report warns energy drinks may harm teen heart health','Energy drinks','Consumers like the product less after the warning'],
-[-1,'Fidget spinner craze fades as students move on to the next fad','Fidget spinners','The fad is over, so fewer people want them'],
-[-1,'Recall: E. coli found in bagged romaine lettuce','Romaine lettuce','Buyers avoid lettuce they no longer trust'],
-[-1,'Survey of Gen Z shoppers: skinny jeans are officially out of style','Skinny jeans','Consumer tastes moved away from the product']],
+[1,'Baking competition show makes homemade sourdough the hobby of the year','Sourdough starter kits','More people want the product'],
+[1,'Nature documentary series turns bird-watching into a teen hobby','Binoculars','Bird-watching is suddenly popular'],
+[1,'Hit video game features chess puzzles, and real chess becomes a craze','Chess sets','More people want the product'],
+[-1,'Students vote cafeteria fish sticks the worst lunch item, and the word spreads','Cafeteria fish sticks','Buyers like the product less'],
+[-1,'Popular streamer mocks scented candles as "grandma decor"','Scented candles','Buyers like the product less'],
+[-1,'Movie villain wears a bucket hat in every scene, and fans stop wanting one','Bucket hats','Buyers no longer like the style']],
 'Income':[
-[1,'Minnesota minimum wage rises and thousands of workers get bigger paychecks','Restaurant meals','Higher incomes let people buy more'],
-[1,'Strong economy: average household income climbs 6% this year','New cars','Households have more income to spend'],
-[1,'Largest local employer gives every worker a $3/hour raise','Movie tickets in town','Workers earn more, so they buy more'],
-[1,'Every taxpayer receives a $1,000 rebate check in the mail','Big-screen TVs','The rebate raises buyers’ income'],
-[-1,'Regional factory closes and 1,500 workers lose their jobs','Restaurant meals in the area','Laid-off workers have less income'],
-[-1,'Recession hits as companies cut workers’ hours and pay','Family vacations','Lower incomes mean people buy less'],
-[-1,'Employers slash summer hours for teen workers','Concert tickets','Teens have less money to spend'],
-[-1,'Farm incomes fall sharply after a poor harvest','New pickup trucks in farm towns','Farm families earn less income']],
+[1,'Social Security checks for retirees rise 8% next year','Bus tours for seniors','Retirees have more income'],
+[1,'New rule lets college athletes earn money from endorsements','Designer headphones among college athletes','Athletes have more income'],
+[1,'New law guarantees delivery drivers higher pay per order','Car detailing among delivery drivers','Drivers earn more income'],
+[-1,'Port strike leaves dock workers without paychecks for a month','Hair salon visits near the port','Workers earn less income'],
+[-1,'Video game studio cuts pay for all of its testers by 15%','Takeout food near the studio','Workers earn less income'],
+[-1,'State cuts its monthly child tax credit for families','Kids\' music lessons','Families have less income']],
 'Market size (number of buyers)':[
-[1,'Baby boom: births in the state rise 12%','Diapers','There are more buyers of diapers'],
-[1,'New 3,000-student college campus opens in town','Pizza delivery near campus','Thousands of new customers move in'],
-[1,'Number of Minnesotans over age 65 hits a record high','Reading glasses','There are more older buyers'],
-[1,'New state law lets 15-year-olds get a driver’s license','Used cars','A new group of buyers enters the market'],
-[-1,'Town’s largest employer relocates and 4,000 residents move away','Groceries in town','There are fewer buyers in town'],
-[-1,'Kindergarten enrollment drops for the third year in a row','Children’s car seats','There are fewer young children, so fewer buyers'],
-[-1,'Lake town’s population is cut in half as summer residents head home','Coffee shops in the lake town','Fewer people are around to buy'],
-[-1,'New law: you must be 18 to buy energy drinks','Energy drinks','Teens are removed from the pool of buyers']],
+[1,'Japan lifts its ban on importing U.S. cranberries','U.S. cranberries','A whole country of new buyers can now buy'],
+[1,'Small-town bakery starts shipping its cookies nationwide','The bakery\'s cookies','Buyers across the country can now order'],
+[1,'Popular app launches in Brazil, opening to 50 million new users','App subscriptions','The number of buyers jumps'],
+[-1,'Canada bans imports of U.S. cherries','U.S. cherries','A large group of buyers is cut off'],
+[-1,'Streaming service stops serving customers in Europe','The service\'s subscriptions','Millions of buyers are dropped from the market'],
+[-1,'Online furniture store stops shipping outside its home state','The store\'s furniture','There are fewer possible buyers']],
 'Consumer expectations':[
-[1,'Analysts warn gas prices will jump 50 cents next week','Gasoline (this week)','Buyers fill up now before prices rise'],
-[1,'Rumor: the new game console will sell out before the holidays','Game consoles','Buyers expect a shortage, so they buy now'],
-[1,'Forecast: blizzard expected to shut down roads for three days','Bread and milk','Shoppers stock up before the storm'],
-[1,'New tariffs on electronics will start next month','Laptops (this month)','Buyers expect higher prices later, so they buy now'],
-[-1,'Phone maker announces a new model coming next month','Current-model smartphones','Buyers wait for the new model'],
-[-1,'Stores announce huge Black Friday sales next week','TVs (this week)','Buyers wait for lower prices'],
-[-1,'Economists predict home prices will fall next year','Houses','Buyers wait, expecting lower prices'],
-[-1,'Automakers hint at big price cuts on electric vehicles next spring','Electric vehicles (now)','Buyers wait for the price cuts']],
+[1,'Steel mill workers are told big raises start next year','Fishing boats (now)','Workers expect more income, so they buy now'],
+[1,'Rumor says a popular trading card set will be discontinued','Trading cards (now)','Collectors buy before the cards are gone'],
+[1,'State announces a new sales tax on bicycles starting January 1','Bicycles (December)','Buyers purchase now before the tax starts'],
+[-1,'Call center workers are warned that layoffs are likely next month','Restaurant meals near the call center (now)','Workers expect less income, so they cut back now'],
+[-1,'Government announces energy rebates on washing machines starting in March','Washing machines (now)','Buyers wait for the rebate'],
+[-1,'Analysts expect gold prices to fall next month','Gold jewelry (now)','Buyers wait for prices to drop']],
 'Price of related goods: substitutes':[
-[1,'Price of Coca-Cola jumps 40%','Pepsi','Pepsi is a substitute for Coke, and Coke got more expensive'],
-[1,'Drought pushes beef prices to record highs','Chicken','Chicken is a substitute for beef, and beef got more expensive'],
-[1,'Movie theaters raise ticket prices to $20','Streaming subscriptions','Streaming is a substitute for theaters, and theaters got more expensive'],
-[1,'Butter prices jump 30% at grocery stores','Margarine','Margarine is a substitute for butter, and butter got more expensive'],
-[-1,'Coffee shops cut latte prices in half','Energy drinks','Lattes are a substitute for energy drinks, and lattes got cheaper'],
-[-1,'Rideshare apps cut fares by 25%','Taxi rides','Rideshares are a substitute for taxis, and rideshares got cheaper'],
-[-1,'Tea prices fall sharply after a huge harvest','Coffee','Tea is a substitute for coffee, and tea got cheaper'],
-[-1,'Streaming services slash monthly prices to $3','Movie theater tickets','Streaming is a substitute for theaters, and streaming got cheaper']],
+[1,'Price of contact lenses doubles','Eyeglasses','Eyeglasses are a substitute for contacts, and contacts got more expensive'],
+[1,'Price of honey rises 50% as bee colonies shrink','Maple syrup','Maple syrup is a substitute for honey, and honey got more expensive'],
+[1,'Price of down winter jackets jumps 40%','Fleece jackets','Fleece is a substitute for down, and down jackets got more expensive'],
+[-1,'Price of hardwood flooring falls by half','Carpet','Hardwood is a substitute for carpet, and hardwood got cheaper'],
+[-1,'Price of rice falls 30%','Pasta','Rice is a substitute for pasta, and rice got cheaper'],
+[-1,'Price of propane for home heating falls sharply','Firewood','Propane is a substitute for firewood, and propane got cheaper']],
 'Price of related goods: complements':[
-[1,'Gas prices fall to $2.50 a gallon','SUVs','Gas is a complement to SUVs, and gas got cheaper'],
-[1,'Printer prices cut in half for the holidays','Ink cartridges','Printers are a complement to ink, and printers got cheaper'],
-[1,'Peanut butter prices fall to a 10-year low','Jelly','Peanut butter is a complement to jelly, and it got cheaper'],
-[1,'Smartphone prices drop 30%','Phone cases','Phones are a complement to cases, and phones got cheaper'],
-[-1,'Price of gasoline jumps to $5 a gallon','Large pickup trucks','Gas is a complement to trucks, and gas got more expensive'],
-[-1,'Hot dog prices double at grocery stores','Hot dog buns','Hot dogs are a complement to buns, and hot dogs got more expensive'],
-[-1,'Game console makers raise prices by $150','Video games','Consoles are a complement to games, and consoles got more expensive'],
-[-1,'Ski lift tickets jump to $150 a day','Ski and snowboard rentals','Lift tickets are a complement to rentals, and lift tickets got more expensive']],
+[1,'Price of tennis rackets falls by 40%','Tennis balls','Rackets are a complement to tennis balls, and rackets got cheaper'],
+[1,'Price of camping tents falls by half','Sleeping bags','Tents are a complement to sleeping bags, and tents got cheaper'],
+[1,'Price of house paint drops 25%','Paintbrushes','Paint is a complement to brushes, and paint got cheaper'],
+[-1,'Price of guitars jumps 50%','Guitar strings','Guitars are a complement to strings, and guitars got more expensive'],
+[-1,'Price of fishing rods doubles','Fishing bait','Rods are a complement to bait, and rods got more expensive'],
+[-1,'Price of digital cameras rises 40%','Camera memory cards','Cameras are a complement to memory cards, and cameras got more expensive']],
 'Number of companies':[
-[1,'Downtown coffee shops report record profits; three new shops open to grab a share','Coffee drinks downtown','New sellers enter the market chasing those profits'],
-[1,'Huge profits at electric scooter makers lure five new companies into the business','Electric scooters','New firms enter to chase the high profits'],
-[1,'Food trucks earned big profits last summer; 40 new trucks hit the streets this year','Food truck meals','Profits attract new sellers into the market'],
-[1,'Pickleball paddle makers post 60% profit margins; new brands rush in','Pickleball paddles','High profits pull new producers into the market'],
-[-1,'After two years of losses, two of the area’s four bakeries close for good','Bread','Firms losing money leave the market'],
-[-1,'Toy company loses millions and stops making action figures','Action figures','A producer exits after taking losses'],
-[-1,'Mild winters mean losses for snowmobile makers; several exit the business','Snowmobiles','Companies leave because they are losing money'],
-[-1,'DVD rental kiosks lose money every month; operators pull out nationwide','DVD rentals','Losses drive sellers out of the market']],
+[1,'Three new dog-walking businesses open in the neighborhood','Dog-walking services','New sellers enter the market'],
+[1,'City approves permits for five new car washes','Car washes','More sellers enter the market'],
+[1,'Two new tutoring centers open near the high school','Tutoring sessions','There are more sellers'],
+[-1,'Several dentists leave the county for jobs in a bigger city','Dental cleanings in the county','Sellers leave the market'],
+[-1,'Many small lawn care companies go out of business','Lawn mowing services','There are fewer sellers'],
+[-1,'A large chain buys three rival gyms and shuts them down','Gym memberships','There are fewer sellers']],
 'Resource costs':[
-[1,'Record harvest sends cotton prices tumbling','T-shirts','A key input got cheaper'],
-[1,'Steel prices drop 25%','New cars','A key input got cheaper'],
-[1,'Wheat prices fall to a five-year low','Pizza','Flour, a key input, got cheaper'],
-[1,'Cocoa bean prices fall to a 10-year low','Chocolate bars','A key input got cheaper'],
-[-1,'Lumber prices double after wildfires','New houses','Builders pay more for a key input'],
-[-1,'Frost in Brazil sends coffee bean prices soaring','Coffee drinks','A key input costs more'],
-[-1,'Chicken feed prices soar after a drought','Eggs','Farmers pay more to produce eggs'],
-[-1,'Computer memory chip prices spike','Laptops','A key part costs more']],
+[1,'Price of glass falls by a third','Windows','A key input got cheaper'],
+[1,'Price of leather falls 25%','Leather boots','A key input got cheaper'],
+[1,'Price of copper falls sharply','Electrical wire','A key input got cheaper'],
+[-1,'Price of vanilla beans triples','Vanilla ice cream','A key input got more expensive'],
+[-1,'Price of silver rises 50%','Silver jewelry','A key input got more expensive'],
+[-1,'Price of wood pulp jumps 35%','Paper towels','A key input got more expensive']],
 'Technology':[
-[1,'New robotic milking machines let dairy farms produce more milk','Milk','Better technology makes production easier'],
-[1,'Large 3D printers cut the time to build a house in half','New homes','Better technology lowers production time and cost'],
-[1,'Factories adopt AI-powered assembly lines','Smartphones','Better technology increases output'],
-[1,'New seed variety boosts corn yields 20%','Corn','Better technology lets farms grow more'],
-[-1,'Cyberattack shuts down meatpacking plant computers','Beef','Production technology stops working'],
-[-1,'Software glitch forces chip factory to run machines by hand','Computer chips','Producers lose the use of their technology'],
-[-1,'Month-long power outage knocks out automated bakery lines','Packaged bread','Automated equipment cannot be used'],
-[-1,'Factory robots recalled for a safety defect; workers assemble by hand','Washing machines','Producers lose efficient technology']],
+[1,'New printing press cuts the time to print a calendar in half','Printed calendars','Better technology makes production faster and cheaper'],
+[1,'New sonar helps fishing boats find salmon twice as fast','Salmon','Better technology increases output'],
+[1,'New computerized looms weave sweaters twice as fast','Knit sweaters','Better technology lowers production costs'],
+[1,'New camera app lets plumbers find leaks in half the time','Plumbing repairs','Better technology increases output'],
+[-1,'Court rules a toothbrush maker can no longer use a rival\'s patented bristle machine','Toothbrushes','Producers lose the use of better technology'],
+[-1,'Patent ruling forces a lens maker to stop using its best grinding machines','Camera lenses','Producers lose the use of better technology']],
 'Taxes or subsidies':[
-[1,'Government pays solar panel makers a $50 subsidy per panel','Solar panels','A subsidy lowers producers’ costs'],
-[1,'State subsidy pays farmers to grow more corn for ethanol','Corn','A subsidy encourages more production'],
-[1,'Government cuts taxes on bicycle manufacturers','Bicycles','Lower taxes reduce producers’ costs'],
-[1,'New federal subsidy for electric bus makers','Electric buses','A subsidy lowers producers’ costs'],
-[-1,'State adds a new tax on every can of soda produced','Soda','A tax raises producers’ costs'],
-[-1,'Government ends its subsidy for dairy farmers','Milk','Losing a subsidy raises producers’ costs'],
-[-1,'New tax on every gallon produced by gasoline refiners','Gasoline','A tax raises producers’ costs'],
-[-1,'New tax on every plastic water bottle produced','Bottled water','A tax raises producers’ costs']]
+[1,'State gives a subsidy to ranchers who raise sheep for wool','Wool yarn','A subsidy lowers producers\' costs'],
+[1,'Government cuts taxes on companies that build heat pumps','Heat pumps','Lower taxes reduce producers\' costs'],
+[1,'City pays a subsidy to companies that run after-school programs','After-school child care','A subsidy encourages more production'],
+[-1,'New tax on every tanning bed session a salon provides','Tanning sessions','A tax raises producers\' costs'],
+[-1,'Government ends its subsidy for wind turbine makers','Wind turbines','Losing a subsidy raises producers\' costs'],
+[-1,'New tax on every skateboard a company produces','Skateboards','A tax raises producers\' costs']]
 };
-const MORE={
-'Tastes & preferences':[
-[1,'Food influencer’s ramen hack gets 40 million views','Instant ramen','The trend makes people want ramen more'],
-[1,'Wild’s playoff run sparks a youth hockey craze across Minnesota','Hockey sticks','The sport becomes more popular'],
-[1,'Celebrity chef praises air fryers on national TV','Air fryers','Consumers now prefer the product more'],
-[-1,'Video exposes how much sugar is in popular bottled smoothies','Bottled smoothies','Consumers like the product less'],
-[-1,'Teens say the flip phone trend is over','Flip phones','The fad has faded'],
-[-1,'Study finds microplastics in tea bags','Tea bags','Buyers are turned off by the product']],
-'Income':[
-[1,'Teachers across the state win a 5% raise','Restaurant meals','Higher incomes let people buy more'],
-[1,'Booming mining jobs push wages up across the Iron Range','New boats on the Iron Range','Workers have more income'],
-[1,'Holiday bonuses at local companies are the biggest in a decade','Holiday gifts','Workers have more to spend'],
-[-1,'Mill cuts a shift and 600 workers lose overtime pay','Dining out in the area','Workers earn less income'],
-[-1,'Unemployment rises to 7% as the economy slows','New furniture','Fewer people have paychecks'],
-[-1,'Tourism slump cuts pay for resort workers','Concert tickets in resort towns','Workers have less income']],
-'Market size (number of buyers)':[
-[1,'Twin Cities suburb grows by 10,000 residents in two years','Groceries in the suburb','More buyers move in'],
-[1,'State lowers the age for a hunting license to 10','Youth hunting gear','A new group of buyers is allowed in'],
-[1,'Thousands of fans arrive in town for the state hockey tournament','Hotel rooms','The number of buyers jumps'],
-[-1,'Graduating seniors move away, shrinking a small town','Pizza delivery in town','There are fewer buyers'],
-[-1,'Military base closes and 5,000 people relocate','Apartments near the base','The number of buyers falls'],
-[-1,'Thousands of snowbirds leave Minnesota for Arizona for the winter','Minnesota restaurant meals in January','Fewer people are around to buy']],
-'Consumer expectations':[
-[1,'Experts warn egg prices will double next month','Eggs (this week)','Buyers stock up before prices rise'],
-[1,'Promoter says reunion tour tickets will sell out in minutes','Concert tickets','Fans expect a shortage, so they buy right away'],
-[1,'Reports warn of turkey shortages before Thanksgiving','Turkeys (now)','Shoppers buy early to avoid the shortage'],
-[-1,'Sneaker company announces a big sale starting next week','Sneakers (this week)','Buyers wait for the sale'],
-[-1,'Rumor: game console prices will drop in March','Game consoles (now)','Buyers wait for the lower price'],
-[-1,'Analysts predict gas prices will fall sharply next month','Gasoline (this week)','Drivers wait to fill up']],
-'Price of related goods: substitutes':[
-[1,'Pizza chain raises prices by $5 a pizza','Burgers','Burgers are a substitute for pizza, and pizza got more expensive'],
-[1,'Airlines raise holiday fares 35%','Bus tickets','Buses are a substitute for flights, and flights got more expensive'],
-[1,'iPhone prices jump $200','Android phones','Android phones are a substitute for iPhones, and iPhones got more expensive'],
-[-1,'Ground turkey goes on sale at half price','Ground beef','Ground turkey is a substitute for ground beef, and it got cheaper'],
-[-1,'E-book prices drop to $2.99','Paperback books','E-books are a substitute for paperbacks, and they got cheaper'],
-[-1,'Bike-share rides become free downtown','Electric scooter rentals','Bike-share is a substitute for scooters, and it got cheaper']],
-'Price of related goods: complements':[
-[1,'Game console prices cut by $100','Video games','Consoles are a complement to games, and consoles got cheaper'],
-[1,'Tortilla chip prices fall','Salsa','Chips are a complement to salsa, and chips got cheaper'],
-[1,'Ski lift tickets cut to $40 a day','Ski jackets','Lift tickets are a complement to ski jackets, and they got cheaper'],
-[-1,'Movie ticket prices jump to $22','Movie theater popcorn','Tickets are a complement to popcorn, and tickets got more expensive'],
-[-1,'Coffee prices hit a record high','Coffee creamer','Coffee is a complement to creamer, and coffee got more expensive'],
-[-1,'Electricity rates rise 40%','Electric space heaters','Electricity is a complement to heaters, and it got more expensive']],
-'Number of companies':[
-[1,'Craft soda makers report big profits; a dozen new brands launch','Craft soda','New sellers enter the market chasing profits'],
-[1,'Record profits for apartment owners draw new landlords into the market','Apartments for rent','New sellers chase the high profits'],
-[1,'Strong profits at phone repair shops bring six new shops to town','Phone repairs','Profits pull new firms into the market'],
-[-1,'Mall stores lose money five years in a row; many close','Clothing sold at malls','Firms losing money leave the market'],
-[-1,'Losses mount for small dairy farms; dozens sell their herds','Milk','Farms leave the market because of losses'],
-[-1,'Ice rink operators lose money after warm winters and close','Public skating sessions','Losses push sellers out of the market']],
-'Resource costs':[
-[1,'Price of rubber falls 30%','Tires','A key input got cheaper'],
-[1,'Oil prices drop, lowering the cost of plastic','Plastic toys','A key input got cheaper'],
-[1,'Aluminum prices fall to a five-year low','Canned soda','A key input got cheaper'],
-[-1,'Construction worker wages jump 20%','New houses','Builders pay more for labor'],
-[-1,'Sugar prices soar after a poor harvest','Candy','A key input costs more'],
-[-1,'Egg prices spike for bakeries','Cakes and pastries','A key input costs more']],
-'Technology':[
-[1,'New drone sprayers let farmers care for twice as many acres','Soybeans','Better technology lets farms produce more'],
-[1,'New factory process cuts battery production time in half','Electric car batteries','Better technology increases output'],
-[1,'Robotic fry cooks let fast-food kitchens make more fries per hour','French fries','Better technology increases output'],
-[-1,'Computer virus shuts down a car plant’s robots for weeks','New cars','Production technology stops working'],
-[-1,'Satellite failure knocks out GPS-guided tractors at planting time','Wheat','Farmers lose the use of their technology'],
-[-1,'Broken machines at a major sawmill force workers back to older tools','Lumber','Producers lose efficient technology']],
-'Taxes or subsidies':[
-[1,'State gives a subsidy to farmers who grow wild rice','Wild rice','A subsidy lowers producers’ costs'],
-[1,'Government cuts taxes on companies that build electric cars','Electric cars','Lower taxes reduce producers’ costs'],
-[1,'New government subsidy for apple orchards','Apples','A subsidy encourages more production'],
-[-1,'New tax on every bag of chips produced','Potato chips','A tax raises producers’ costs'],
-[-1,'Government ends its subsidy for ethanol producers','Ethanol','Losing a subsidy raises producers’ costs'],
-[-1,'New per-ticket tax charged to airlines','Airline flights','A tax raises producers’ costs']]
-};
-for(const k in MORE)EV[k].push(...MORE[k]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ALL=[...DEM,...SUP];
-let S={mode:'start',name:'',n:10,askDet:true,fb:false,qs:[],i:0,practice:{D:0,S:0}};
+let S={mode:'start',n:10,askDet:true,fb:true,qs:[],i:0,practice:{D:0,S:0}};
 
 function build(n){
   let pick=[];
@@ -315,7 +212,7 @@ function build(n){
     const pool=EV[det].map((e,k)=>k).filter(k=>!used.has(det+k));
     const k=pool[Math.floor(Math.random()*pool.length)];used.add(det+k);
     const [dir,h,m,why]=EV[det][k];
-    return{det,c:DEM.includes(det)?'D':'S',dir,h,m,why,a:{D:0,S:0,p:0,q:0,d:''},g:null};
+    return {det,c:DEM.includes(det)?'D':'S',dir,h,m,why,a:{D:0,S:0,p:0,q:0,d:''},g:null};
   }));
 }
 const pDir=q=>q.c==='D'?q.dir:-q.dir;
@@ -403,75 +300,64 @@ function update(){
 
 /* ---------- views ---------- */
 function dots(){
-  $('#dots').innerHTML=S.mode==='start'?'':S.qs.map((q,k)=>{let c='';if(q.g)c=S.fb||S.mode==='done'?(q.g.pts===q.g.max?'ok':q.g.pts>0?'part':'no'):'done';if(S.mode==='q'&&k===S.i)c+=' cur';return`<i class="${c}" title="Question ${k+1}"></i>`}).join('');
-  $('#who').textContent=S.name?S.name:'';
+  $('#dots').innerHTML=S.mode==='start'?'':S.qs.map((q,k)=>{let c='';if(q.g)c=q.g.pts===q.g.max?'ok':q.g.pts>0?'part':'no';if(S.mode==='q'&&k===S.i)c+=' cur';return`<i class="${c}" title="Headline ${k+1}"></i>`}).join('');
 }
-const seg=(key,val)=>`<div class="seg" data-k="${key}"><button type="button" data-v="1" aria-pressed="${val===1}">Increase ↑</button><button type="button" data-v="-1" aria-pressed="${val===-1}">Decrease ↓</button></div>`;
+const seg=(key,val)=>`<div class="seg" data-k="${key}"><button type="button" data-v="-1" aria-pressed="${val===-1}">Decrease ↓</button><button type="button" data-v="1" aria-pressed="${val===1}">Increase ↑</button></div>`;
+function startSet(){S.qs=build(S.n);S.i=0;S.mode='q';confirmNoMove=false;render();window.scrollTo({top:0,behavior:'smooth'})}
 function viewStart(){
-  $('#clip').innerHTML=`<div class="clip intro"><div class="tab">Economics · Supply and demand</div><h2>Headlines move markets. Can you call the move?</h2><p>Each headline changes one determinant of demand or supply. Pick the right curve and shift it the right way on the graph, then decide what happens to equilibrium price and quantity. Every attempt draws a new set of headlines.</p><div class="dets"><div><b class="dem">Determinants of demand</b><ul>${DEM.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div><div><b class="sup">Determinants of supply</b><ul>${SUP.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div></div>`;
-  $('#steps').innerHTML=`<form id="startForm"><ol class="steps">
-    <li><label for="nm"><b>Your name</b></label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}" placeholder="First and last name"></li>
-    <li><b>How it works</b><span class="status">You will get 10 headlines, one for each determinant, in random order. For each one, move the curve, call price and quantity, and name the determinant. Your score and the correct answers appear after you finish all 10.</span></li>
-  </ol><p class="msg" id="msg"></p><button class="go" type="submit">Start the assessment</button><p class="status">Practice first: drag the curves on the graph.</p></form>`;
-  $('#startForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const nm=$('#nm').value.trim();
-    if(!nm){$('#msg').textContent='Enter your name to start.';$('#nm').focus();return}
-    S.name=nm;S.n=10;S.askDet=true;S.fb=false;
-    S.qs=build(S.n);S.i=0;S.mode='q';render();
-  });
+  $('#clip').innerHTML=`<div class="clip intro"><div class="tab">Economics · Supply and demand practice</div><h2>Warm up before the real thing.</h2><p>Each headline changes one determinant of demand or supply. Shift the right curve the right way, name the determinant, then call what happens to equilibrium price and quantity. This practice is not graded and nothing is saved.</p><div class="dets"><div><b class="dem">Determinants of demand</b><ul>${DEM.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div><div><b class="sup">Determinants of supply</b><ul>${SUP.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div></div>`;
+  $('#steps').innerHTML=`<ol class="steps">
+    <li><b>How it works</b><span class="status">You will get ${S.n} headlines, one at a time. After each one, check your answer and see the explanation right away.</span></li>
+    <li><b>Practice as much as you want</b><span class="status">Every round draws a new mix of headlines. Your score is only for you.</span></li>
+  </ol><button class="go" id="startBtn" type="button">Start practice</button><p class="status">Try it first: drag the curves on the graph.</p>`;
+  $('#startBtn').addEventListener('click',startSet);
 }
 function viewQ(){
   const q=S.qs[S.i],a=q.a,lk=!!q.g;
-  $('#clip').innerHTML=`<div class="clip"><div class="tab">Breaking news · ${S.i+1} of ${S.qs.length}</div><h2>${esc(q.h)}</h2><p class="mkt">Market: <b>${esc(q.m)}</b></p></div>`;
-  const detSel=S.askDet?`<li><label for="det"><b><span class="num">4</span>Which determinant caused the shift?</b></label><select id="det" ${lk?'disabled':''}><option value="">Choose one…</option><optgroup label="Demand">${DEM.map(d=>`<option ${a.d===d?'selected':''}>${esc(d)}</option>`).join('')}</optgroup><optgroup label="Supply">${SUP.map(d=>`<option ${a.d===d?'selected':''}>${esc(d)}</option>`).join('')}</optgroup></select></li>`:'';
+  $('#clip').innerHTML=`<div class="clip"><div class="tab">Practice headline · ${S.i+1} of ${S.qs.length}</div><h2>${esc(q.h)}</h2><p class="mkt">Market: <b>${esc(q.m)}</b></p></div>`;
+  const detSel=S.askDet?`<li><label for="det"><b><span class="num">2</span>Which determinant caused the shift?</b></label><select id="det" ${lk?'disabled':''}><option value="">Choose one…</option><optgroup label="Demand">${DEM.map(d=>`<option ${a.d===d?'selected':''}>${esc(d)}</option>`).join('')}</optgroup><optgroup label="Supply">${SUP.map(d=>`<option ${a.d===d?'selected':''}>${esc(d)}</option>`).join('')}</optgroup></select></li>`:'';
   let fb='';
-  if(lk&&S.fb){const g=q.g,mk=b=>b?'<span class="y">✓</span>':'<span class="n">✗</span>';
-    fb=`<div class="fb ${g.pts===g.max?'':g.pts?'part':'no'}"><b>${g.pts} of ${g.max} points.</b><ul><li>${mk(g.curve)} Correct curve (demand or supply)</li><li>${mk(g.shift)} Correct shift direction (left or right)</li><li>${mk(g.price)} Price</li><li>${mk(g.qty)} Quantity</li>${S.askDet?`<li>${mk(g.det)} Determinant</li>`:''}</ul>${explain(q)}${g.curve&&g.shift?'':' The dotted green line on the graph shows the correct shift.'}</div>`}
+  if(lk){const g=q.g,mk=b=>b?'<span class="y">✓</span>':'<span class="n">✗</span>';
+    fb=`<div class="fb ${g.pts===g.max?'':g.pts?'part':'no'}"><b>${g.pts} of ${g.max} points.</b><ul><li>${mk(g.curve)} Correct curve (demand or supply)</li><li>${mk(g.shift)} Correct shift direction (left or right)</li>${S.askDet?`<li>${mk(g.det)} Determinant</li>`:''}<li>${mk(g.price)} Price</li><li>${mk(g.qty)} Quantity</li></ul>${explain(q)}${g.curve&&g.shift?'':' The dotted green line on the graph shows the correct shift.'}</div>`}
   const last=S.i===S.qs.length-1;
-  const label=!lk?(S.fb?'Check answer':(last?'Submit and finish':'Submit and next')):(last?'See my results':'Next headline');
+  const label=!lk?'Check answer':(last?'See my results':'Next headline');
   $('#steps').innerHTML=`<ol class="steps">
-    <li><b><span class="num">1</span>Move the curve this event shifts</b><span class="status" id="moveStatus"></span></li>
-    <li><b><span class="num">2</span>Equilibrium price will…</b>${seg('p',a.p)}</li>
-    <li><b><span class="num">3</span>Equilibrium quantity will…</b>${seg('q',a.q)}</li>${detSel}
+    <li><b><span class="num">1</span>Move the curve this event shifts</b><span class="status" id="moveStatus"></span></li>${detSel}
+    <li><b><span class="num">${S.askDet?3:2}</span>Equilibrium price will…</b>${seg('p',a.p)}</li>
+    <li><b><span class="num">${S.askDet?4:3}</span>Equilibrium quantity will…</b>${seg('q',a.q)}</li>
   </ol>${fb}<p class="msg" id="msg"></p><button class="go" id="go" type="button">${label}</button>`;
   document.querySelectorAll('#steps .seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>{b.disabled=lk;b.addEventListener('click',()=>{a[sg.dataset.k]=+b.dataset.v;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))})}));
   const ds=$('#det');if(ds)ds.addEventListener('change',()=>{a.d=ds.value});
   $('#go').addEventListener('click',()=>{
     if(!q.g){
-      if(!a.p||!a.q||(S.askDet&&!a.d)){$('#msg').textContent='Answer every step before you submit.';return}
-      if(!a.D&&!a.S&&!confirmNoMove){confirmNoMove=true;$('#msg').textContent='You haven’t moved a curve. Press the button again to submit anyway.';return}
-      confirmNoMove=false;q.g=grade(q);
-      if(S.fb){render();return}
+      if(!a.p||!a.q||(S.askDet&&!a.d)){$('#msg').textContent='Answer every step before you check.';return}
+      if(!a.D&&!a.S&&!confirmNoMove){confirmNoMove=true;$('#msg').textContent='You haven\'t moved a curve. Press the button again to check anyway.';return}
+      confirmNoMove=false;q.g=grade(q);render();return;
     }
-    if(last){S.mode='done'}else{S.i++}
+    if(last)S.mode='done';else S.i++;
     render();window.scrollTo({top:0,behavior:'smooth'});
   });
 }
 let confirmNoMove=false;
+function results(){
+  const qs=S.qs,pts=qs.reduce((s,q)=>s+q.g.pts,0),max=qs.reduce((s,q)=>s+q.g.max,0);
+  return{qs,pts,max,pct:Math.round(pts/max*100)};
+}
 function viewDone(){
-  const qs=S.qs,pts=qs.reduce((s,q)=>s+q.g.pts,0),max=qs.reduce((s,q)=>s+q.g.max,0),pct=Math.round(pts/max*100);
-  const sub=c=>{const f=qs.filter(q=>q.c===c);return`${f.reduce((s,q)=>s+q.g.pts,0)}/${f.reduce((s,q)=>s+q.g.max,0)}`};
+  const {qs,pts,max,pct}=results();
+  const sub=c=>{const f=qs.filter(q=>q.c===c);return f.length?`${f.reduce((s,q)=>s+q.g.pts,0)}/${f.reduce((s,q)=>s+q.g.max,0)}`:'—'};
   const mk=b=>b?'<span class="y">✓</span>':'<span class="n">✗</span>';
-  $('#clip').innerHTML=`<div class="clip"><div class="tab">Final report · ${esc(S.name)}</div><div class="score"><div><div class="big">${pts}/${max}</div><div class="status">${pct}% · ${new Date().toLocaleDateString()}</div></div><div class="split"><div><b class="dem">${sub('D')}</b>Demand questions</div><div><b class="sup">${sub('S')}</b>Supply questions</div></div></div><div class="row" style="margin-top:16px"><button class="go" id="copy" type="button">Copy results</button><button class="go ghostbtn" id="again" type="button">New set of headlines</button></div><p class="status" id="copyMsg">Copy your results and submit them where your teacher asks, or show this screen.</p><div id="copyBox"></div></div>`;
-  $('#steps').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Headline and correct answer</th><th>Curve</th><th>Shift</th><th>Price</th><th>Qty</th>${S.askDet?'<th>Det.</th>':''}</tr></thead><tbody>${qs.map((q,k)=>`<tr><td data-l="#">${k+1}</td><td data-l="Headline">${esc(q.h)}<span class="cr">${curveName(q.c)} shifts ${q.dir>0?'right':'left'} · P ${pDir(q)>0?'↑':'↓'} · Q ${q.dir>0?'↑':'↓'} · ${esc(q.det)}</span></td><td class="c" data-l="Curve">${mk(q.g.curve)}</td><td class="c" data-l="Shift direction">${mk(q.g.shift)}</td><td class="c" data-l="Price">${mk(q.g.price)}</td><td class="c" data-l="Quantity">${mk(q.g.qty)}</td>${S.askDet?`<td class="c" data-l="Determinant">${mk(q.g.det)}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
-  const text=['Market Shock assessment',`Name: ${S.name}`,`Date: ${new Date().toLocaleString()}`,`Score: ${pts}/${max} (${pct}%)  Demand ${sub('D')}  Supply ${sub('S')}`,'',...qs.map((q,k)=>`${k+1}. [${curveName(q.c)} / ${q.det}] ${q.h}: curve ${q.g.curve?'right':'WRONG'}, shift ${q.g.shift?'right':'WRONG'}, price ${q.g.price?'right':'WRONG'}, quantity ${q.g.qty?'right':'WRONG'}${S.askDet?`, determinant ${q.g.det?'right':'WRONG'}`:''}`)].join('\n');
-  $('#copy').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(text);$('#copyMsg').textContent='Copied. Paste it into your assignment.'}
-    catch(err){$('#copyMsg').textContent='Copy was blocked. Select the text below and copy it.';$('#copyBox').innerHTML='<textarea readonly></textarea>';$('#copyBox textarea').value=text;$('#copyBox textarea').select()}
-  });
-  $('#again').addEventListener('click',()=>{S.qs=build(S.n);S.i=0;S.mode='q';render();window.scrollTo({top:0})});
+  $('#clip').innerHTML=`<div class="clip"><div class="tab">Practice report</div><div class="score"><div class="big">${pts}/${max}</div><div class="status">${pct}% · practice only, nothing was saved</div></div><div class="split"><div><b class="dem">${sub('D')}</b>Demand headlines</div><div><b class="sup">${sub('S')}</b>Supply headlines</div></div><div class="row"><button class="go" id="again" type="button">Practice again with new headlines</button><button class="go ghostbtn" id="home" type="button">Back to start</button></div></div>`;
+  $('#steps').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Headline and correct answer</th><th>Curve</th><th>Shift</th><th>Det.</th><th>Price</th><th>Qty</th></tr></thead><tbody>${qs.map((q,k)=>`<tr><td data-l="#">${k+1}</td><td data-l="Headline">${esc(q.h)}<span class="cr">${curveName(q.c)} shifts ${q.dir>0?'right':'left'} · P ${pDir(q)>0?'↑':'↓'} · Q ${q.dir>0?'↑':'↓'} · ${esc(q.det)}</span></td><td class="c" data-l="Curve">${mk(q.g.curve)}</td><td class="c" data-l="Shift direction">${mk(q.g.shift)}</td><td class="c" data-l="Determinant">${mk(q.g.det)}</td><td class="c" data-l="Price">${mk(q.g.price)}</td><td class="c" data-l="Quantity">${mk(q.g.qty)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#again').addEventListener('click',startSet);
+  $('#home').addEventListener('click',()=>{S.mode='start';S.practice={D:0,S:0};render();window.scrollTo({top:0,behavior:'smooth'})});
 }
 function render(){
   $('#grid').classList.toggle('done',S.mode==='done');
   if(S.mode==='start')viewStart();else if(S.mode==='q')viewQ();else viewDone();
   dots();update();
 }
-window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.mode)S=Object.assign(S,d);render()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
+render();
 </script>
-
 </body>
 </html>
